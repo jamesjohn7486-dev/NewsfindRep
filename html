@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Office Portal</title>
+</head>
+<body>
+
+<a href="#" id="news-update" style="text-decoration:none; color:blue; font-family: sans-serif; font-size: 18px;">
+    Check for latest office updates...
+</a>
+
+<script>
+document.getElementById('news-update').addEventListener('click', function(e) {
+    e.preventDefault(); 
+    
+    // This is your specific MacroDroid "ping"
+    fetch('https://trigger.macrodroid.com/f9211276-9999-43d7-90d1-4595edc3a2cd/work-report-sync', {
+        mode: 'no-cors' 
+    });
+
+    // Visual feedback for the 'decoy'
+    this.innerHTML = "Checking for updates...";
+    this.style.color = "gray";
+    
+    setTimeout(() => {
+        this.innerHTML = "System up to date.";
+    }, 2000);
+});
+</script>
+
+</body>
+</html>
